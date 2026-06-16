@@ -1,0 +1,39 @@
+﻿{% extends "base.html" %}
+{% set page_meta_title = "Новая запись" %}
+{% set page_title = "Создание записи" %}
+{% set page_kicker = "Данные" %}
+{% set page_breadcrumb = "Новая запись" %}
+{% set body_data_page = "data-new" %}
+
+{% block breadcrumbs %}
+  <ol class="breadcrumb small">
+    <li class="breadcrumb-item"><a href="dashboard.html">Главная</a></li>
+    <li class="breadcrumb-item"><a href="data-list.html">Data</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Новая запись</li>
+  </ol>
+{% endblock %}
+
+{% block content %}
+  <div class="card card-soft">
+    <div class="card-body">
+      <h2 class="h6 mb-3">Новая запись</h2>
+      <!-- Backend: заменить на форму создания записи. -->
+      <form id="dataForm" class="row g-3">
+        {% set comment_placeholder = "Комментарий (опционально)" %}
+        {% include "partials/data-form-fields.html" %}
+        <div class="col-12 d-flex gap-2">
+          <button class="btn btn-primary" type="submit">Сохранить</button>
+          <button class="btn btn-outline-secondary" id="cancelRecord" type="button">Отмена</button>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}
+
+{% block extra_js_pre %}
+  <script src="../assets/js/demo-data.js" defer></script>
+{% endblock %}
+
+{% block extra_js %}
+  <script src="../assets/js/pages/data-form.js" defer></script>
+{% endblock %}

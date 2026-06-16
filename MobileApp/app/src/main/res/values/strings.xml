@@ -1,0 +1,35 @@
+<resources>
+    <string name="app_name">GolosApp</string>
+    <string name="factory_image_desc">Логотип фабрики</string>
+    <string name="workers_image_desc">Рабочие на производстве</string>
+    <string name="welcome_title">Добро пожаловать!</string>
+    <string name="login_hint">Логин</string>
+    <string name="password_hint">Пароль</string>
+    <string name="production_line_hint">Линия производства</string>
+    <string name="dropdown_icon_desc">Открыть список линий</string>
+    <string name="login_button">Войти</string>
+    <string name="select_supervisor_prompt">Выберите старшего оператора</string>
+
+    <!-- Резервные линии на случай проблем с сервером. Не удалять! -->
+    <string-array name="production_lines">
+        <item>Server Error</item>
+    </string-array>
+
+    <string name="back_button_desc">Назад</string>
+
+
+    <!-- Добавить в res/values/strings.xml -->
+    <string-array name="sample_skus">
+        <item>Загрузка SKU...</item>
+        <item>Продукт 1</item>
+        <item>Продукт 2</item>
+    </string-array>
+
+    <string-array name="production_sections">
+        <item>Участок 1</item>
+        <item>Участок 2</item>
+        <item>Участок 3</item>
+        <item>Участок 4</item>
+    </string-array>
+
+</resources>

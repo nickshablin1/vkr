@@ -1,0 +1,42 @@
+﻿<!doctype html>
+<html lang="ru" data-bs-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Вход | Внутренний кабинет</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='vendor/bootstrap/css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/app.css') }}">
+  </head>
+  <body class="app-body auth-body">
+    <div class="card auth-card fade-in">
+      <div class="card-body p-4">
+        <div class="d-flex align-items-center gap-3 mb-4">
+          <div class="brand-mark"></div>
+          <div>
+            <div class="brand-title">VOICE</div>
+            <div class="brand-subtitle">Внутренний кабинет</div>
+          </div>
+        </div>
+
+        <h1 class="h4 mb-2">Вход в систему</h1>
+        <p class="text-muted small mb-4">Закрытая сеть. Введите учетные данные.</p>
+
+        <!-- Backend: заменить на реальную форму авторизации. -->
+        <form data-login-form>
+          <div class="mb-3">
+            <label class="form-label" for="login">Логин</label>
+            <input class="form-control" id="login" type="text" placeholder="name@company" required>
+          </div>
+          <div class="mb-4">
+            <label class="form-label" for="password">Пароль</label>
+            <input class="form-control" id="password" type="password" placeholder="••••••••" required>
+          </div>
+          <button class="btn btn-primary w-100" type="submit">Войти</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', path='vendor/bootstrap/js/bootstrap.bundle.min.js') }}" defer></script>
+    <script src="{{ url_for('static', path='js/app.js') }}" defer></script>
+  </body>
+</html>

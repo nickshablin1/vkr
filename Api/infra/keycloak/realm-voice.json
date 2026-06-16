@@ -1,0 +1,123 @@
+{
+  "realm": "voice",
+  "enabled": true,
+  "displayName": "Voice",
+  "registrationAllowed": false,
+  "resetPasswordAllowed": true,
+  "rememberMe": true,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "clients": [
+    {
+      "clientId": "voice-api",
+      "name": "Voice API",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "clientAuthenticatorType": "client-secret",
+      "publicClient": false,
+      "secret": "voice-api-local-dev-secret",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "implicitFlowEnabled": false,
+      "frontchannelLogout": true,
+      "rootUrl": "http://localhost:8000",
+      "baseUrl": "http://localhost:8000",
+      "redirectUris": [
+        "http://127.0.0.1:8000",
+        "http://127.0.0.1:8000/*",
+        "http://localhost:8000",
+        "http://localhost:8000/*"
+      ],
+      "webOrigins": [
+        "http://127.0.0.1:8000",
+        "http://localhost:8000"
+      ],
+      "attributes": {
+        "post.logout.redirect.uris": "+"
+      }
+    }
+  ],
+  "users": [
+    {
+      "username": "admin",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Admin",
+      "lastName": "",
+      "email": "admin@example.local",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "111",
+          "temporary": false
+        }
+      ],
+      "requiredActions": []
+    },
+    {
+      "username": "yakov.linevich",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Яков",
+      "lastName": "Линевич",
+      "email": "yakov.linevich@example.local",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "111",
+          "temporary": false
+        }
+      ],
+      "requiredActions": []
+    },
+    {
+      "username": "ilya.lemiakin",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Илья",
+      "lastName": "Лемякин",
+      "email": "ilya.lemiakin@example.local",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "111",
+          "temporary": false
+        }
+      ],
+      "requiredActions": []
+    },
+    {
+      "username": "nikita.shablin",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Никита",
+      "lastName": "Шаблин",
+      "email": "nikita.shablin@example.local",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "111",
+          "temporary": false
+        }
+      ],
+      "requiredActions": []
+    },
+    {
+      "username": "voice.test",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Voice",
+      "lastName": "Tester",
+      "email": "voice.test@example.local",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "VoiceTest123",
+          "temporary": false
+        }
+      ],
+      "requiredActions": []
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+!.env.template
+local.properties
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+
+# Android / Gradle / IDE
+.gradle/
+build/
+.idea/
+*.iml
+.externalNativeBuild/
+.cxx/
+captures/
+
+# Logs and runtime data
+*.log
+Api/app/temp/
+
+# Large local model and package artifacts
+Api/app/utils/neiro/models/
+Api/packages/
+*.safetensors
+*.pth
+*.pt
+*.onnx
+*.ckpt
+*.whl
+
+# OS files
+.DS_Store
+Thumbs.db

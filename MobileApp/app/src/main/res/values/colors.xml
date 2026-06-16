@@ -1,0 +1,21 @@
+<resources>
+    <color name="primary_color">#6200EE</color>
+    <color name="primary_dark">#3700B3</color>
+    <color name="secondary_color">#03DAC6</color>
+    <color name="secondary_dark">#018786</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="background">#FAFAFA</color>
+    <color name="button_color">#FFD700</color>
+    <color name="button_text">#2C3E50</color>
+    <color name="disabled_button">#BDBDBD</color>
+    <color name="active_button">#FFD700</color>
+    <color name="colorPrimary">#6200EE</color>
+    <color name="colorPrimaryDark">#3700B3</color>
+    <color name="colorAccent">#03DAC5</color>
+    <color name="green_border">#4CAF50</color>
+
+    <!-- Add the missing colors -->
+    <color name="text_input_stroke">#3498DB</color> <!-- Example color -->
+    <color name="text_input_text">#2C3E50</color>   <!-- Example color -->
+</resources>

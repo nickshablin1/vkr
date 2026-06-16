@@ -1,0 +1,223 @@
+{% extends "base.html" %}
+{% set page_meta_title = "Дашборд" %}
+{% set page_title = "Дашборд" %}
+{% set page_kicker = "Общая эффективность" %}
+{% set page_breadcrumb = "Dashboard" %}
+
+{% block content %}
+  {% include "partials/reports-filters.html" %}
+
+  <section class="dashboard-section">
+    <div class="row g-3 dashboard-kpis">
+      <div class="col-12 col-md-6 col-xl">
+        <div class="card card-soft h-100 kpi-card">
+          <div class="card-body">
+            <div class="text-muted small">Доступное время</div>
+            <div class="kpi-value" data-kpi="available_time">—</div>
+            <div class="kpi-unit">мин</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-xl">
+        <div class="card card-soft h-100 kpi-card">
+          <div class="card-body">
+            <div class="text-muted small">Расчётное время</div>
+            <div class="kpi-value" data-kpi="calc_time">—</div>
+            <div class="kpi-unit">мин</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-xl">
+        <div class="card card-soft h-100 kpi-card">
+          <div class="card-body">
+            <div class="text-muted small">Фактическое время</div>
+            <div class="kpi-value" data-kpi="fact_time">—</div>
+            <div class="kpi-unit">мин</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-xl">
+        <div class="card card-soft h-100 kpi-card">
+          <div class="card-body">
+            <div class="text-muted small">Плановые простои</div>
+            <div class="kpi-value" data-kpi="planned_downtime">—</div>
+            <div class="kpi-unit">мин</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-xl">
+        <div class="card card-soft h-100 kpi-card">
+          <div class="card-body">
+            <div class="text-muted small">Внеплановые простои</div>
+            <div class="kpi-value" data-kpi="unplanned_downtime">—</div>
+            <div class="kpi-unit">мин</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dashboard-section">
+    <div class="card card-soft chart-panel">
+      <div class="card-body">
+        <div class="chart-header">
+          <h2 class="h6 mb-0">Динамика временных показателей</h2>
+          <div class="chart-tabs" data-tabs="time">
+            <button class="btn btn-sm btn-outline-secondary active" type="button" data-metric="available">Доступное время</button>
+            <button class="btn btn-sm btn-outline-secondary" type="button" data-metric="calc">Расчётное время</button>
+            <button class="btn btn-sm btn-outline-secondary" type="button" data-metric="fact">Фактическое время</button>
+            <button class="btn btn-sm btn-outline-secondary" type="button" data-metric="planned">Плановые простои</button>
+            <button class="btn btn-sm btn-outline-secondary" type="button" data-metric="unplanned">Внеплановые простои</button>
+          </div>
+        </div>
+        <div class="chart-canvas">
+          <canvas id="timeMetricsChart"></canvas>
+          <div class="chart-empty" data-empty="time">Нет данных для выбранного периода.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dashboard-section">
+    <div class="row g-3">
+      <div class="col-12 col-xl-5">
+        <div class="card card-soft chart-panel" data-equal-height="oee">
+          <div class="card-body">
+            <div class="chart-header">
+              <h2 class="h6 mb-0">Сводка по OEE</h2>
+            </div>
+            <div class="chart-donut" data-chart="oee-donut">
+              <canvas id="oeeDonutChart"></canvas>
+              <div class="chart-donut__center">
+                <div class="chart-donut__value" data-oee-value>—</div>
+                <div class="chart-donut__label">OEE</div>
+              </div>
+            </div>
+            <div class="oee-metrics">
+              <div class="oee-metric-card">
+                <div class="text-muted small">Доступность</div>
+                <div class="oee-metric-value text-orange" data-oee-metric="A">—</div>
+              </div>
+              <div class="oee-metric-card">
+                <div class="text-muted small">Эффективность</div>
+                <div class="oee-metric-value text-blue" data-oee-metric="P">—</div>
+              </div>
+              <div class="oee-metric-card">
+                <div class="text-muted small">Качество</div>
+                <div class="oee-metric-value text-green" data-oee-metric="Q">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-xl-7">
+        <div class="card card-soft chart-panel" data-equal-height="downtime">
+          <div class="card-body chart-panel__body">
+            <div class="chart-header">
+              <h2 class="h6 mb-0">Простои по категориям</h2>
+            </div>
+            <div class="chart-canvas chart-canvas--compact">
+              <canvas id="downtimeCategoriesChart"></canvas>
+              <div class="chart-empty" data-empty="downtime-categories">Нет данных по простоям.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dashboard-section">
+    <div class="card card-soft chart-panel">
+      <div class="card-body">
+        <div class="chart-header">
+          <h2 class="h6 mb-0">Динамика показателей</h2>
+          <div class="chart-tabs" data-tabs="oee">
+            <button class="btn btn-sm btn-outline-secondary active" type="button" data-metric="A">Доступность</button>
+            <button class="btn btn-sm btn-outline-secondary" type="button" data-metric="P">Эффективность</button>
+            <button class="btn btn-sm btn-outline-secondary" type="button" data-metric="Q">Качество</button>
+          </div>
+        </div>
+        <div class="chart-canvas">
+          <canvas id="oeeTrendChart"></canvas>
+          <div class="chart-empty" data-empty="oee-trend">Нет данных для выбранного периода.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dashboard-section">
+    <div class="row g-3">
+      <div class="col-12 col-xl-7">
+        <div class="card card-soft chart-panel h-100">
+          <div class="card-body">
+            <div class="chart-header">
+              <h2 class="h6 mb-0">План-факт производства</h2>
+            </div>
+            <div class="chart-canvas">
+              <canvas id="planFactChart"></canvas>
+              <div class="chart-empty" data-empty="plan-fact">Нет данных по плану и факту.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-xl-5">
+        <div class="card card-soft h-100">
+          <div class="card-body plan-fact-card">
+            <h2 class="h6 mb-0">План-факт по дням</h2>
+            <div class="plan-fact-list">
+              <div class="plan-fact-list__header">
+                <span>Дата</span>
+                <span class="text-end">План (кг)</span>
+                <span class="text-end">Факт (кг)</span>
+                <span class="text-end">Отклонение (кг)</span>
+                <span class="text-end">Отклонение (%)</span>
+              </div>
+              <div class="plan-fact-list__body" id="planFactListBody" role="list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dashboard-section">
+    <div class="card card-soft chart-panel">
+      <div class="card-body">
+        <div class="chart-header">
+          <h2 class="h6 mb-0">Динамика работы линии</h2>
+          <div class="timeline-legend">
+            <span class="timeline-legend__item"><span class="timeline-legend__swatch swatch-work"></span>Работа</span>
+            <span class="timeline-legend__item"><span class="timeline-legend__swatch swatch-tech"></span>Технические</span>
+            <span class="timeline-legend__item"><span class="timeline-legend__swatch swatch-org"></span>Организационные</span>
+            <span class="timeline-legend__item"><span class="timeline-legend__swatch swatch-plan"></span>Плановые</span>
+            <span class="timeline-legend__item"><span class="timeline-legend__swatch swatch-change"></span>Переналадка</span>
+            <span class="timeline-legend__item"><span class="timeline-legend__swatch swatch-other"></span>Другие причины</span>
+          </div>
+        </div>
+        <div class="timeline-chart" data-timeline>
+          <div class="timeline-axis">
+            <span class="timeline-axis__spacer"></span>
+            <div class="timeline-axis__ticks">
+              <span>00:00</span>
+              <span>06:00</span>
+              <span>12:00</span>
+              <span>18:00</span>
+              <span>24:00</span>
+            </div>
+          </div>
+          <div class="timeline-body" id="timelineBody"></div>
+          <div class="chart-empty" data-empty="timeline">Нет данных по событиям простоя.</div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+{% endblock %}
+
+{% block extra_js_pre %}
+  <script src="{{ url_for('static', path='vendor/chartjs/chart.umd.js') }}" defer></script>
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{{ url_for('static', path='js/dashboard.js') }}?v=20260214" defer></script>
+{% endblock %}

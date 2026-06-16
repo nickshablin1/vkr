@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF">
+
+    <!-- Кнопка настроек - ИСПРАВЛЕНО -->
+    <!-- Кнопка заметок -->
+
+    <ImageButton
+        android:id="@+id/btnSettings"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_margin="16dp"
+        android:layout_marginTop="40dp"
+        android:layout_marginEnd="4dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Настройки"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_settings"
+        android:visibility="visible"
+        app:layout_constraintBottom_toTopOf="@+id/btnRelease"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="1.0" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnNotes"
+        android:layout_width="64dp"
+        android:layout_height="74dp"
+        android:layout_margin="16dp"
+        android:contentDescription="Список задач"
+        android:gravity="center"
+        app:backgroundTint="#F5F5F5"
+        app:icon="@drawable/ic_notes"
+        app:iconPadding="0dp"
+        app:iconSize="32dp"
+        app:iconTint="@null"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:shapeAppearanceOverlay="@style/CircleButton" />
+
+    <!-- Spinner -->
+    <!-- Кнопка релиза -->
+    <!-- GIF анимация -->
+    <Spinner
+        android:id="@+id/spinnerSku"
+        android:layout_width="188dp"
+        android:layout_height="45dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="36dp"
+        android:layout_marginEnd="16dp"
+        android:background="@drawable/spinner_background"
+        android:padding="12dp"
+        android:spinnerMode="dropdown"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toEndOf="@+id/btnNotes"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:entries="@array/sample_skus" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnRelease"
+        android:layout_width="64dp"
+        android:layout_height="74dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="4dp"
+        android:contentDescription="Релиз продукции"
+        android:gravity="center"
+        app:backgroundTint="#F5F5F5"
+        app:icon="@drawable/ic_release"
+        app:iconSize="32dp"
+        app:iconTint="@null"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/spinnerSku"
+        app:shapeAppearanceOverlay="@style/CircleButton" />
+
+    <ImageView
+        android:id="@+id/gifView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:contentDescription="Анимация записи голоса"
+        android:scaleType="centerCrop"
+        app:layout_constraintBottom_toTopOf="@+id/btnControl"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/btnRelease"
+        tools:srcCompat="@drawable/recording" />
+
+    <!-- Текст инструкции -->
+    <TextView
+        android:id="@+id/textInstruction"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:alpha="1.0"
+        android:elevation="4dp"
+        android:gravity="center"
+        android:padding="16dp"
+        android:text="Нажмите на кнопку начала записи"
+        android:textColor="#2C3E50"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.735" />
+
+    <TextView
+        android:id="@+id/textSpeaking"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:alpha="0.0"
+        android:elevation="4dp"
+        android:gravity="center"
+        android:padding="16dp"
+        android:textColor="#2C3E50"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.725"
+        tools:text="Говорите" />
+
+    <!-- Основная кнопка записи -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnControl"
+        android:layout_width="90dp"
+        android:layout_height="100dp"
+        android:layout_marginBottom="50dp"
+        android:contentDescription="Управление записью"
+        android:padding="16dp"
+        app:backgroundTint="#FFD700"
+        app:icon="@drawable/ic_play"
+        app:iconGravity="textStart"
+        app:iconPadding="3dp"
+        app:iconSize="60dp"
+        app:iconTint="#FFFFFF"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:shapeAppearanceOverlay="@style/CircleButton" />
+
+    <!-- Левая кнопка - Отмена записи -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnLeft"
+        android:layout_width="60dp"
+        android:layout_height="70dp"
+        android:alpha="0"
+        android:contentDescription="Отмена записи"
+        android:gravity="center"
+        android:visibility="gone"
+        app:backgroundTint="#F44336"
+        app:icon="@drawable/ic_close"
+        app:iconGravity="textStart"
+        app:iconPadding="3dp"
+        app:iconSize="40dp"
+        app:iconTint="#FFFFFF"
+        app:layout_constraintBottom_toBottomOf="@id/btnControl"
+        app:layout_constraintEnd_toStartOf="@id/btnControl"
+        app:layout_constraintHorizontal_bias="0.4"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/btnControl"
+        app:shapeAppearanceOverlay="@style/CircleButton" />
+
+    <!-- Правая кнопка - Подтверждение записи -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnRight"
+        android:layout_width="60dp"
+        android:layout_height="70dp"
+        android:alpha="0"
+        android:contentDescription="Подтверждение записи"
+        android:gravity="center"
+        android:visibility="gone"
+        app:backgroundTint="#4CAF50"
+        app:icon="@drawable/ic_check"
+        app:iconGravity="textStart"
+        app:iconPadding="3dp"
+        app:iconSize="40dp"
+        app:iconTint="#FFFFFF"
+        app:layout_constraintBottom_toBottomOf="@id/btnControl"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.6"
+        app:layout_constraintStart_toEndOf="@id/btnControl"
+        app:layout_constraintTop_toTopOf="@id/btnControl"
+        app:shapeAppearanceOverlay="@style/CircleButton" />
+
+    <!-- Кнопка отмены записи (дополнительная) -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnCancelRecording"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginBottom="16dp"
+        android:text="Отмена"
+        android:textColor="#FFFFFF"
+        android:visibility="gone"
+        app:backgroundTint="#F44336"
+        app:icon="@drawable/ic_close"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- Кнопка отправки записи (дополнительная) -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnSendRecording"
+        android:layout_width="190dp"
+        android:layout_height="152dp"
+        android:layout_marginEnd="16dp"
+        android:text="Отправить"
+        android:textColor="#FFFFFF"
+        android:visibility="gone"
+        app:backgroundTint="#4CAF50"
+        app:icon="@drawable/ic_logout"
+        app:layout_constraintBottom_toBottomOf="@+id/gifView"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Карточка статуса -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/statusCard"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginBottom="24dp"
+        android:visibility="gone"
+        app:cardBackgroundColor="@color/white"
+        app:cardCornerRadius="8dp"
+        app:cardElevation="8dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.3">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <ImageView
+                android:id="@+id/iconStatus"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_gravity="center"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:id="@+id/txtStatusMessage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textSize="16sp" />
+
+            <Button
+                android:id="@+id/btnOk"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="16dp"
+                android:backgroundTint="@color/black"
+                android:text="OK" />
+
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
